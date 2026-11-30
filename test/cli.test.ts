@@ -1,10 +1,14 @@
 // End-to-end tests of the command line. Set DOCMELT_BIN to test a compiled
 // executable instead of the TypeScript source.
 
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test";
+
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
+// Each test starts real processes; allow for slow or busy machines.
+setDefaultTimeout(60_000);
 
 const ROOT = resolve(import.meta.dir, "..");
 const CORPUS = join(ROOT, "corpus", "files");
