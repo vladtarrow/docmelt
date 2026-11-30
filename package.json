@@ -1,6 +1,6 @@
 {
   "name": "docmelt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert DOCX, PPTX, XLSX, PDF, HTML, EPUB, notebooks and more to markitdown-style Markdown from one executable. No Python.",
   "license": "MIT",
   "author": "Vladyslav Tarasenko",

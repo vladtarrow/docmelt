@@ -8,7 +8,7 @@
 // "baseline" runtime so they also run on CPUs without AVX2.
 
 import { createHash } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, chmodSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import pkg from "../package.json" with { type: "json" };
@@ -23,8 +23,15 @@ const TARGETS = [
 ];
 
 function sh(cmd: string[]) {
-  const p = Bun.spawnSync(cmd, { cwd: ROOT, stdout: "inherit", stderr: "inherit" });
-  if (p.exitCode !== 0) throw new Error(`failed: ${cmd.join(" ")}`);
+  const p = Bun.spawnSync(cmd, { cwd: ROOT, stdout: "inherit", stderr: "pipe" });
+  const err = p.stderr.toString();
+  process.stderr.write(err);
+  if (p.exitCode !== 0) {
+    // In GitHub Actions, put the error on the public run summary page as well.
+    const summary = process.env.GITHUB_STEP_SUMMARY;
+    if (summary) appendFileSync(summary, `### build failed: \`${cmd.slice(1).join(" ")}\`\n\n\`\`\`\n${err.slice(-4000)}\n\`\`\`\n`);
+    throw new Error(`failed (exit ${p.exitCode}): ${cmd.join(" ")}`);
+  }
 }
 
 function hostTarget() {
@@ -36,9 +43,18 @@ function hostTarget() {
   return { os, arch, bun: `bun-${os}-${arch}`, file: `docmelt-${os}-${arch}${os === "windows" ? ".exe" : ""}` };
 }
 
-function compile(t: (typeof TARGETS)[number]) {
+function compile(t: (typeof TARGETS)[number], isHost = false) {
   const out = join(DIST, t.file);
-  sh([process.execPath, "build", "--compile", "--minify", `--target=${t.bun}`, "src/cli.ts", "--outfile", out]);
+  const cmd = [process.execPath, "build", "--compile", "--minify", `--target=${t.bun}`, "src/cli.ts", "--outfile", out];
+  try {
+    sh(cmd);
+  } catch (err) {
+    // The baseline runtime is a separate download; if that fails on this
+    // machine, fall back to the running Bun's own runtime for a host build.
+    if (!isHost) throw err;
+    console.error(`warning: compiling for ${t.bun} failed; retrying with this machine's Bun runtime`);
+    sh([process.execPath, "build", "--compile", "--minify", "src/cli.ts", "--outfile", out]);
+  }
   if (t.os !== "windows") chmodSync(out, 0o755);
   return out;
 }
@@ -74,7 +90,7 @@ if (args.has("--node")) {
 } else if (args.has("--host")) {
   mkdirSync(DIST, { recursive: true });
   const t = hostTarget();
-  console.log(compile(t));
+  console.log(compile(t, true));
   // --archive: also write the release zip (used by the release workflow on each OS)
   if (args.has("--archive")) console.log(join(DIST, archive(t)));
 } else {

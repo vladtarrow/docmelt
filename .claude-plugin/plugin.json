@@ -1,7 +1,7 @@
 {
   "name": "docmelt",
   "description": "Read DOCX, PPTX, XLSX, PDF, EPUB, notebooks, ZIP archives and web pages as Markdown: an MCP tool (convert_to_markdown) plus a skill that tells the agent to convert binary documents instead of reading raw bytes.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Vladyslav Tarasenko" },
   "homepage": "https://github.com/vladtarrow/docmelt",
   "repository": "https://github.com/vladtarrow/docmelt",
