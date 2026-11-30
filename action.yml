@@ -1,0 +1,99 @@
+name: docmelt convert
+description: Convert DOCX, PPTX, XLSX, PDF, HTML, EPUB and more to Markdown in CI with the docmelt binary. No Python.
+author: Vladyslav Tarasenko
+branding:
+  icon: file-text
+  color: blue
+
+inputs:
+  files:
+    description: Files, folders or glob patterns to convert, one per line or separated by spaces (** is supported).
+    required: true
+  output:
+    description: Folder for the Markdown files. Each input becomes <output>/<path without extension>.md.
+    required: false
+    default: docmelt-output
+  version:
+    description: docmelt release to use, e.g. v0.1.2. Defaults to the release matching this action's tag, or the latest release.
+    required: false
+    default: ""
+  args:
+    description: Extra docmelt options, e.g. --keep-data-uris.
+    required: false
+    default: ""
+
+outputs:
+  output:
+    description: Folder that holds the Markdown files.
+    value: ${{ steps.convert.outputs.output }}
+  count:
+    description: Number of files converted.
+    value: ${{ steps.convert.outputs.count }}
+  docmelt:
+    description: Path to the downloaded docmelt executable, for further use in the job.
+    value: ${{ steps.install.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        RUNNER_OS_NAME: ${{ runner.os }}
+        RUNNER_ARCH_NAME: ${{ runner.arch }}
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_REF: ${{ github.action_ref }}
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS_NAME/$RUNNER_ARCH_NAME" in
+          Linux/X64) asset=docmelt-linux-x64 ;;
+          Windows/X64) asset=docmelt-windows-x64.exe ;;
+          macOS/ARM64) asset=docmelt-darwin-arm64 ;;
+          *) echo "::error::docmelt has no release binary for $RUNNER_OS_NAME/$RUNNER_ARCH_NAME"; exit 1 ;;
+        esac
+        version="$INPUT_VERSION"
+        if [ -z "$version" ] && [[ "${ACTION_REF:-}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then version="$ACTION_REF"; fi
+        if [ -z "$version" ] || [ "$version" = "latest" ]; then base="https://github.com/vladtarrow/docmelt/releases/latest/download"
+        else base="https://github.com/vladtarrow/docmelt/releases/download/$version"; fi
+        dir="$RUNNER_TEMP/docmelt-bin"
+        mkdir -p "$dir"
+        curl -fsSL --retry 3 -o "$dir/$asset" "$base/$asset"
+        curl -fsSL --retry 3 -o "$dir/SHA256SUMS" "$base/SHA256SUMS"
+        ( cd "$dir" && grep " $asset\$" SHA256SUMS | sha256sum -c - )
+        chmod +x "$dir/$asset"
+        "$dir/$asset" --version
+        echo "path=$dir/$asset" >> "$GITHUB_OUTPUT"
+
+    - id: convert
+      shell: bash
+      env:
+        DOCMELT: ${{ steps.install.outputs.path }}
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        set -uo pipefail
+        shopt -s globstar nullglob
+        mkdir -p "$INPUT_OUTPUT"
+        count=0
+        failed=0
+        read -r -a extra <<< "$INPUT_ARGS"
+        for pattern in $INPUT_FILES; do
+          matches=( $pattern )
+          if [ ${#matches[@]} -eq 0 ]; then echo "::warning::no files match $pattern"; continue; fi
+          for f in "${matches[@]}"; do
+            if [ -d "$f" ]; then
+              "$DOCMELT" "$f" -o "$INPUT_OUTPUT/${f%/}" "${extra[@]}" || failed=$((failed + 1))
+              count=$((count + $(find "$INPUT_OUTPUT/${f%/}" -name '*.md' | wc -l)))
+              continue
+            fi
+            rel="${f#./}"
+            target="$INPUT_OUTPUT/${rel%.*}.md"
+            mkdir -p "$(dirname "$target")"
+            if "$DOCMELT" "$f" -o "$target" "${extra[@]}"; then count=$((count + 1)); else failed=$((failed + 1)); fi
+          done
+        done
+        echo "output=$INPUT_OUTPUT" >> "$GITHUB_OUTPUT"
+        echo "count=$count" >> "$GITHUB_OUTPUT"
+        echo "docmelt converted $count file(s) into $INPUT_OUTPUT"
+        if [ "$failed" -gt 0 ]; then echo "::error::$failed input(s) failed to convert"; exit 1; fi

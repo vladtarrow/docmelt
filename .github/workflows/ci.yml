@@ -83,3 +83,31 @@ jobs:
             printf '\n' | cat "../expected/$r.md" - | diff -q - /tmp/out.md > /dev/null || { echo "mismatch: $r"; exit 1; }
           done
           echo "all corpus files match on Node $(node --version)"
+
+  action:
+    name: GitHub Action (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action from this checkout
+        id: melt
+        uses: ./
+        with:
+          files: |
+            corpus/files/docx/*.docx
+            corpus/files/**/*.pptx
+            corpus/files/csv
+          output: melted
+      - name: Check the results
+        shell: bash
+        run: |
+          set -e
+          test "${{ steps.melt.outputs.count }}" = "8"
+          test -f melted/corpus/files/docx/report.md
+          test -f melted/corpus/files/csv/people.md
+          grep -q "Slide number: 1" melted/corpus/files/pptx/deck.md
+          "${{ steps.melt.outputs.docmelt }}" --version

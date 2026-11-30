@@ -104,6 +104,21 @@ OpenCode（`opencode.json`）：
 
 </details>
 
+### 在 GitHub Actions 中使用
+
+在工作流中把文档转换成 Markdown，例如在为 RAG 建立索引之前。该 Action 会下载适合当前运行器的发布版二进制文件（Linux x64、Windows x64、macOS arm64），校验 SHA-256，并为每个匹配的文件写出 `<output>/<path>.md`。输出：`output`、`count`、`docmelt`（可执行文件路径）。
+
+```yaml
+- uses: actions/checkout@v4
+- uses: vladtarrow/docmelt@v0.1.2
+  with:
+    files: |
+      docs/**/*.docx
+      reports/*.pdf
+    output: markdown
+- run: ls -R markdown
+```
+
 ## 工作原理
 
 docmelt 用 TypeScript 编写，通过 `bun build --compile` 编译为单个可执行文件，其中内嵌了 Bun 运行时。每种格式都有自己的转换器：

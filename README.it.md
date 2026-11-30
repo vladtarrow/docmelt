@@ -104,6 +104,21 @@ Senza l'eseguibile, usa `"command": "node"` con `"args": ["/absolute/path/to/doc
 
 </details>
 
+### Uso in GitHub Actions
+
+Converte i documenti in Markdown in un workflow, per esempio prima di indicizzarli per il RAG. L'action scarica il binario della release per il runner (Linux x64, Windows x64, macOS arm64), verifica la somma SHA-256 e scrive `<output>/<path>.md` per ogni corrispondenza. Output: `output`, `count`, `docmelt` (percorso dell'eseguibile).
+
+```yaml
+- uses: actions/checkout@v4
+- uses: vladtarrow/docmelt@v0.1.2
+  with:
+    files: |
+      docs/**/*.docx
+      reports/*.pdf
+    output: markdown
+- run: ls -R markdown
+```
+
 ## Come funziona
 
 docmelt è scritto in TypeScript e compilato con `bun build --compile` in un unico eseguibile che incorpora il runtime Bun. Ogni formato ha il suo convertitore:
