@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Complex markup</title></head>
+<body>
+<header><h1>Release notes <small>v2</small></h1></header>
+<blockquote><p>Outer quote</p><blockquote><p>Inner quote</p></blockquote></blockquote>
+<table>
+  <caption>Build matrix</caption>
+  <tr><th colspan="2">Platform</th><th>Status</th></tr>
+  <tr><td>windows</td><td>x64</td><td>pass<br>(cached)</td></tr>
+  <tr><td>linux</td><td>arm64</td><td><a href="https://example.com/logs/1">log</a></td></tr>
+</table>
+<pre><code class="language-python">def melt(doc):
+    return doc.to_markdown()
+</code></pre>
+<p>H<sub>2</sub>O and E=mc<sup>2</sup>; press <kbd>Ctrl</kbd>+<kbd>C</kbd>; <abbr title="Markdown">MD</abbr>;
+<q>quoted</q>; <span style="color:red">styled span</span>.</p>
+<ol>
+  <li>first
+    <ul><li>bullet under first</li><li>another</li></ul>
+  </li>
+  <li>second
+    <ol><li>nested one</li><li>nested two</li></ol>
+  </li>
+</ol>
+<figure><img src="chart.png" alt="Chart"><figcaption>Figure 1: a chart</figcaption></figure>
+<p><a href="https://example.com/docs"><img src="icon.png" alt="docs icon"></a> linked image.</p>
+<!-- an HTML comment that must disappear -->
+<form><label>Name <input type="text" value="x"></label><select><option>One</option></select></form>
+<p>Trailing &amp; entities &hellip; &euro;100</p>
+</body></html>

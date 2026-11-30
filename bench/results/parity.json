@@ -1,0 +1,235 @@
+{
+  "reference": {
+    "markitdown": "0.1.9",
+    "markdownify": "1.2.4",
+    "mammoth": "1.13.0",
+    "pdfminer.six": "20260107",
+    "pdfplumber": "0.11.11",
+    "python-pptx": "1.0.2",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.1"
+  },
+  "mean_similarity": 0.9898784158591173,
+  "identical": 13,
+  "compared": 25,
+  "files": [
+    {
+      "file": "csv/metrics.tsv",
+      "group": "csv",
+      "status": "compared",
+      "identical": false,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "csv/people.csv",
+      "group": "csv",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "docx/complex.docx",
+      "group": "docx",
+      "status": "compared",
+      "identical": false,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "docx/letter.docx",
+      "group": "docx",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "docx/math.docx",
+      "group": "docx",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "docx/report.docx",
+      "group": "docx",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "epub/tale.epub",
+      "group": "epub",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "html/article.html",
+      "group": "html",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "html/complex.html",
+      "group": "html",
+      "status": "compared",
+      "identical": false,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "image/chart.png",
+      "group": "image",
+      "status": "no-reference",
+      "identical": false,
+      "similarity": null,
+      "sameWords": null,
+      "note": "markitdown needs exiftool for image metadata and printed nothing; docmelt reads it natively"
+    },
+    {
+      "file": "image/photo.jpg",
+      "group": "image",
+      "status": "no-reference",
+      "identical": false,
+      "similarity": null,
+      "sameWords": null,
+      "note": "markitdown needs exiftool for image metadata and printed nothing; docmelt reads it natively"
+    },
+    {
+      "file": "ipynb/analysis.ipynb",
+      "group": "ipynb",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "json/config.json",
+      "group": "json",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.9767441860465116,
+      "sameWords": false
+    },
+    {
+      "file": "json/events.jsonl",
+      "group": "json",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.975609756097561,
+      "sameWords": false
+    },
+    {
+      "file": "pdf/columns.pdf",
+      "group": "pdf",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.87,
+      "sameWords": true
+    },
+    {
+      "file": "pdf/invoice.pdf",
+      "group": "pdf",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "pdf/paper.pdf",
+      "group": "pdf",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.9763779527559056,
+      "sameWords": false
+    },
+    {
+      "file": "pptx/deck.pptx",
+      "group": "pptx",
+      "status": "compared",
+      "identical": false,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "pptx/layouts.pptx",
+      "group": "pptx",
+      "status": "compared",
+      "identical": false,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "text/notes.txt",
+      "group": "text",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "text/readme.md",
+      "group": "text",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "xlsx/numbers.xlsx",
+      "group": "xlsx",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.9662921348314607,
+      "sameWords": false
+    },
+    {
+      "file": "xlsx/sales.xlsx",
+      "group": "xlsx",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.9945945945945946,
+      "sameWords": false
+    },
+    {
+      "file": "xml/catalog.xml",
+      "group": "xml",
+      "status": "compared",
+      "identical": false,
+      "similarity": 0.9873417721518988,
+      "sameWords": false
+    },
+    {
+      "file": "xml/changelog.atom",
+      "group": "xml",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "xml/news.rss",
+      "group": "xml",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    },
+    {
+      "file": "zip/bundle.zip",
+      "group": "zip",
+      "status": "compared",
+      "identical": true,
+      "similarity": 1,
+      "sameWords": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>docmelt corpus changelog</title>
+  <subtitle>Synthetic Atom feed</subtitle>
+  <id>urn:uuid:00000000-0000-4000-8000-000000000001</id>
+  <updated>2026-01-16T10:00:00Z</updated>
+  <entry>
+    <title>Version 0.1.0</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000002</id>
+    <updated>2026-01-16T10:00:00Z</updated>
+    <summary type="html">&lt;p&gt;First release with &lt;em&gt;eleven&lt;/em&gt; input formats.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Corpus added</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000003</id>
+    <updated>2026-01-15T09:30:00Z</updated>
+    <summary>Plain text summary of the corpus entry.</summary>
+  </entry>
+</feed>

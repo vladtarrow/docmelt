@@ -1,0 +1,8 @@
+node_modules/
+dist/
+bench/.cache/
+.venv*/
+*.log
+*.tmp.ts
+.DS_Store
+Thumbs.db

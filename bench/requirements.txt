@@ -1,0 +1,11 @@
+# Test-only tools for the corpus generator, the markitdown reference outputs
+# and the benchmark. Install into a throwaway venv; nothing here ships with docmelt.
+#   uv venv .venv-ref && uv pip install --python .venv-ref -r bench/requirements.txt
+markitdown[all]==0.1.9
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+reportlab==5.1.2
+pillow==13.0.0
+psutil==7.2.2
+lxml==6.2.1

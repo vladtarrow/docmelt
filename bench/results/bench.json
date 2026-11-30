@@ -1,0 +1,158 @@
+{
+  "environment": {
+    "os": "Windows 10 (10.0.19045)",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "ram_gb": 32,
+    "python": "3.12.10",
+    "markitdown": "0.1.9",
+    "bun": "1.3.14",
+    "docmelt_exe_mb": 96.2,
+    "date": "2026-11-30"
+  },
+  "rows": [
+    {
+      "label": "docx",
+      "file": "report.docx",
+      "size_kb": 37,
+      "docmelt_cli_s": 0.9953321000793949,
+      "markitdown_cli_s": 13.72156370000448,
+      "docmelt_peak_mb": 119.421875,
+      "markitdown_peak_mb": 160.99609375,
+      "docmelt_warm_ms": 122.17329999999993,
+      "markitdown_warm_ms": 866.518700029701,
+      "similarity": null
+    },
+    {
+      "label": "pptx",
+      "file": "deck.pptx",
+      "size_kb": 44,
+      "docmelt_cli_s": 0.7454661000519991,
+      "markitdown_cli_s": 13.258233800064772,
+      "docmelt_peak_mb": 80.859375,
+      "markitdown_peak_mb": 148.921875,
+      "docmelt_warm_ms": 14.917399999999986,
+      "markitdown_warm_ms": 92.72539999801666,
+      "similarity": null
+    },
+    {
+      "label": "xlsx",
+      "file": "sales.xlsx",
+      "size_kb": 6,
+      "docmelt_cli_s": 0.5467474999604747,
+      "markitdown_cli_s": 14.031761400052346,
+      "docmelt_peak_mb": 75.53515625,
+      "markitdown_peak_mb": 147.74609375,
+      "docmelt_warm_ms": 7.132399999999961,
+      "markitdown_warm_ms": 97.24890009965748,
+      "similarity": null
+    },
+    {
+      "label": "pdf",
+      "file": "paper.pdf",
+      "size_kb": 3,
+      "docmelt_cli_s": 1.0570326999295503,
+      "markitdown_cli_s": 14.678106399951503,
+      "docmelt_peak_mb": 96.0546875,
+      "markitdown_peak_mb": 149.05078125,
+      "docmelt_warm_ms": 18.900499999999965,
+      "markitdown_warm_ms": 216.36329998727888,
+      "similarity": null
+    },
+    {
+      "label": "html",
+      "file": "article.html",
+      "size_kb": 3,
+      "docmelt_cli_s": 0.5135649999137968,
+      "markitdown_cli_s": 16.293265499989502,
+      "docmelt_peak_mb": 74.1875,
+      "markitdown_peak_mb": 149.3984375,
+      "docmelt_warm_ms": 4.187400000000025,
+      "markitdown_warm_ms": 38.76820008736104,
+      "similarity": null
+    },
+    {
+      "label": "docx (large)",
+      "file": "big.docx",
+      "size_kb": 82,
+      "docmelt_cli_s": 1.850052100024186,
+      "markitdown_cli_s": 18.736153049976565,
+      "docmelt_peak_mb": 161.47265625,
+      "markitdown_peak_mb": 163.94140625,
+      "docmelt_warm_ms": 659.0092,
+      "markitdown_warm_ms": 4324.855400016531,
+      "similarity": null
+    },
+    {
+      "label": "pptx (large)",
+      "file": "big.pptx",
+      "size_kb": 164,
+      "docmelt_cli_s": 0.7503368000034243,
+      "markitdown_cli_s": 16.214207649987657,
+      "docmelt_peak_mb": 110.734375,
+      "markitdown_peak_mb": 154.40234375,
+      "docmelt_warm_ms": 108.73019999999997,
+      "markitdown_warm_ms": 2095.9429000504315,
+      "similarity": 1.0
+    },
+    {
+      "label": "xlsx (large)",
+      "file": "big.xlsx",
+      "size_kb": 1044,
+      "docmelt_cli_s": 1.9204348999774083,
+      "markitdown_cli_s": 54.21591854997678,
+      "docmelt_peak_mb": 189.51953125,
+      "markitdown_peak_mb": 424.078125,
+      "docmelt_warm_ms": 940.7738999999997,
+      "markitdown_warm_ms": 32457.662400091067,
+      "similarity": null
+    },
+    {
+      "label": "pdf (large)",
+      "file": "big.pdf",
+      "size_kb": 126,
+      "docmelt_cli_s": 1.1667175999609753,
+      "markitdown_cli_s": 41.100293900002725,
+      "docmelt_peak_mb": 149.63671875,
+      "markitdown_peak_mb": 151.5625,
+      "docmelt_warm_ms": 527.3399999999999,
+      "markitdown_warm_ms": 33004.261199967004,
+      "similarity": null
+    },
+    {
+      "label": "html (large)",
+      "file": "big.html",
+      "size_kb": 316,
+      "docmelt_cli_s": 0.7604501000605524,
+      "markitdown_cli_s": 17.47950255003525,
+      "docmelt_peak_mb": 107.37890625,
+      "markitdown_peak_mb": 150.26171875,
+      "docmelt_warm_ms": 141.8954,
+      "markitdown_warm_ms": 1838.3057999890298,
+      "similarity": null
+    },
+    {
+      "label": "csv (large)",
+      "file": "big.csv",
+      "size_kb": 3736,
+      "docmelt_cli_s": 1.2358614000258967,
+      "markitdown_cli_s": 14.814046300016344,
+      "docmelt_peak_mb": 214.57421875,
+      "markitdown_peak_mb": 215.48828125,
+      "docmelt_warm_ms": 547.903,
+      "markitdown_warm_ms": 2726.619900087826,
+      "similarity": null
+    },
+    {
+      "label": "epub (large)",
+      "file": "big.epub",
+      "size_kb": 99,
+      "docmelt_cli_s": 0.6437001000158489,
+      "markitdown_cli_s": 13.658012750034686,
+      "docmelt_peak_mb": 86.97265625,
+      "markitdown_peak_mb": 148.578125,
+      "docmelt_warm_ms": 161.3109,
+      "markitdown_warm_ms": 332.5968000572175,
+      "similarity": null
+    }
+  ]
+}

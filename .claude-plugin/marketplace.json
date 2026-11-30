@@ -1,0 +1,12 @@
+{
+  "name": "docmelt",
+  "owner": { "name": "Vladyslav Tarasenko" },
+  "description": "docmelt: documents to Markdown for coding agents",
+  "plugins": [
+    {
+      "name": "docmelt",
+      "source": "./",
+      "description": "Convert DOCX, PPTX, XLSX, PDF, EPUB, notebooks, ZIP and web pages to Markdown (MCP tool + skill). Needs Node.js 20+ for the MCP server."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Field Guide to Converting Documents</title>
+  <style>body { font-family: sans-serif; } .hidden { display: none; }</style>
+  <script>window.analytics = function () { return "this script must not appear"; };</script>
+</head>
+<body>
+  <nav><a href="/">Home</a> | <a href="/guides/">Guides</a></nav>
+  <main>
+    <article>
+      <h1>Field Guide to Converting Documents</h1>
+      <p class="lead">A short, <strong>synthetic</strong> article with <em>inline formatting</em>,
+      <code>inline_code()</code> and a <a href="https://example.com/docs/start?ref=guide#top" title="Start here">link with a title</a>.</p>
+      <h2>Why Markdown</h2>
+      <p>Markdown keeps structure: headings, lists &amp; tables survive, while layout noise does not.
+      Snake_case_words and 2 * 3 = 6 need escaping.</p>
+      <ul>
+        <li>Plain text that models read well</li>
+        <li>Diff-friendly
+          <ul>
+            <li>Line based</li>
+            <li>Small</li>
+          </ul>
+        </li>
+        <li>Portable</li>
+      </ul>
+      <ol start="3">
+        <li>Third step first</li>
+        <li>Fourth step</li>
+      </ol>
+      <h3>A table</h3>
+      <table>
+        <thead><tr><th>Format</th><th>Extension</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Word</td><td>.docx</td><td>headings, lists, tables</td></tr>
+          <tr><td>Excel</td><td>.xlsx</td><td>one table per sheet</td></tr>
+          <tr><td>PDF</td><td>.pdf</td><td>text layer only</td></tr>
+        </tbody>
+      </table>
+      <h3>Code</h3>
+      <pre><code>docmelt report.docx -o report.md
+docmelt ./inbox -o ./converted</code></pre>
+      <blockquote><p>Convert once, read many times.</p></blockquote>
+      <p>Line one<br>Line two after a break.</p>
+      <p><img src="/img/diagram.png" alt="Pipeline diagram"> An inline image above.</p>
+      <p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="tiny"> Data URI image.</p>
+      <p>Links: <a href="mailto:someone@example.com">mail us</a>, <a href="javascript:void(0)">script link</a>,
+      <a href="relative/page.html">relative page</a>, <a href="https://example.com/a b/(c)">spaces and parens</a>,
+      and <a href="https://example.com/auto">https://example.com/auto</a>.</p>
+      <p><input type="checkbox" checked> Done item <input type="checkbox"> Open item</p>
+      <dl><dt>Term</dt><dd>Definition of the term.</dd></dl>
+      <p>Entities: &lt;tag&gt; &copy; 2026 &mdash; caf&eacute;.</p>
+      <hr>
+      <p><del>Deleted</del>, <s>struck</s>, <u>underlined</u>, <b>bold</b> and <i>italic</i>.</p>
+    </article>
+  </main>
+  <footer><p>Footer text &middot; synthetic</p></footer>
+</body>
+</html>

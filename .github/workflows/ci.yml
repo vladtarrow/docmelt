@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Unit, golden and CLI tests
+        run: bun test
+
+      - name: Parity with markitdown (committed references)
+        run: bun run parity
+
+      - name: Build the executable for this runner
+        run: bun scripts/build.ts --host
+
+      - name: Test the compiled executable
+        shell: bash
+        run: |
+          BIN=$(ls dist/docmelt-* | head -n 1)
+          "$BIN" --version
+          "$BIN" corpus/files/pdf/invoice.pdf | head -n 8
+          DOCMELT_BIN="$BIN" bun test test/cli.test.ts
+
+      - name: Node.js bundle (npx and plugin) works on Node 22
+        shell: bash
+        run: |
+          node bin/docmelt.mjs --version
+          node bin/docmelt.mjs corpus/files/docx/report.docx > out.md
+          printf '\n' | cat corpus/expected/docx/report.docx.md - | diff - out.md
+
+      - name: Committed Node.js bundle matches the source
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          bun scripts/build.ts --node
+          git diff --exit-code -- bin/docmelt.mjs
+
+  node20:
+    name: Node.js 20 bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Convert the corpus with the committed bundle
+        shell: bash
+        run: |
+          set -e
+          cd corpus/files
+          for f in $(find . -type f | sort); do
+            r=${f#./}
+            node ../../bin/docmelt.mjs "$r" > /tmp/out.md
+            printf '\n' | cat "../expected/$r.md" - | diff -q - /tmp/out.md > /dev/null || { echo "mismatch: $r"; exit 1; }
+          done
+          echo "all corpus files match on Node $(node --version)"

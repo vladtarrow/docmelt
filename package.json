@@ -1,0 +1,64 @@
+{
+  "name": "docmelt",
+  "version": "0.1.0",
+  "description": "Convert DOCX, PPTX, XLSX, PDF, HTML, EPUB, notebooks and more to markitdown-style Markdown from one executable. No Python.",
+  "license": "MIT",
+  "author": "Vladyslav Tarasenko",
+  "type": "module",
+  "bin": {
+    "docmelt": "bin/docmelt.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    ".claude-plugin/",
+    ".mcp.json",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vladtarrow/docmelt.git"
+  },
+  "homepage": "https://github.com/vladtarrow/docmelt#readme",
+  "bugs": "https://github.com/vladtarrow/docmelt/issues",
+  "keywords": [
+    "markdown",
+    "docx",
+    "pptx",
+    "xlsx",
+    "pdf",
+    "epub",
+    "converter",
+    "markitdown",
+    "mcp",
+    "llm",
+    "rag",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "test": "bun test",
+    "typecheck": "bun --bun ./node_modules/typescript/bin/tsc --noEmit -p .",
+    "parity": "bun bench/parity.ts",
+    "build": "bun scripts/build.ts",
+    "build:host": "bun scripts/build.ts --host",
+    "build:node": "bun scripts/build.ts --node",
+    "golden": "bun scripts/update-golden.ts",
+    "notices": "bun scripts/notices.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "domhandler": "6.0.1",
+    "domutils": "4.0.2",
+    "fflate": "^0.8.3",
+    "htmlparser2": "^12.0.0",
+    "mammoth": "^1.13.0",
+    "typescript": "^7.0.2",
+    "unpdf": "^2.2.3"
+  }
+}

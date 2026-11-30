@@ -1,0 +1,42 @@
+{
+  "python": "3.12.10",
+  "versions": {
+    "markitdown": "0.1.9",
+    "markdownify": "1.2.4",
+    "mammoth": "1.13.0",
+    "pdfminer.six": "20260107",
+    "pdfplumber": "0.11.11",
+    "python-pptx": "1.0.2",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.1"
+  },
+  "status": {
+    "csv/metrics.tsv": "ok",
+    "csv/people.csv": "ok",
+    "docx/complex.docx": "ok",
+    "docx/letter.docx": "ok",
+    "docx/math.docx": "ok",
+    "docx/report.docx": "ok",
+    "epub/tale.epub": "ok",
+    "html/article.html": "ok",
+    "html/complex.html": "ok",
+    "image/chart.png": "empty",
+    "image/photo.jpg": "empty",
+    "ipynb/analysis.ipynb": "ok",
+    "json/config.json": "ok",
+    "json/events.jsonl": "ok",
+    "pdf/columns.pdf": "ok",
+    "pdf/invoice.pdf": "ok",
+    "pdf/paper.pdf": "ok",
+    "pptx/deck.pptx": "ok",
+    "pptx/layouts.pptx": "ok",
+    "text/notes.txt": "ok",
+    "text/readme.md": "ok",
+    "xlsx/numbers.xlsx": "ok",
+    "xlsx/sales.xlsx": "ok",
+    "xml/catalog.xml": "ok",
+    "xml/changelog.atom": "ok",
+    "xml/news.rss": "ok",
+    "zip/bundle.zip": "ok"
+  }
+}
